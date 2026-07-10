@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Outfit", system-ui, -apple-system, sans-serif;
+  
+  /* Soft blue and white color theme expansions if needed */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+}
+
+/* Custom dark mode settings */
+@media (prefers-color-scheme: dark) {
+  :root.system-dark {
+    color-scheme: dark;
+  }
+}
+
+/* Custom styles for high-fidelity interactive elements */
+input[type="radio"]:checked + label,
+input[type="checkbox"]:checked + label {
+  border-color: var(--color-primary-500);
+  background-color: var(--color-primary-50);
+}
+
+.dark input[type="radio"]:checked + label,
+.dark input[type="checkbox"]:checked + label {
+  border-color: var(--color-primary-500);
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
+/* Chrome, Safari, Edge, Opera: Hide number input spinners for cleaner UI */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox: Hide number input spinners */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Custom focus ring styling for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}

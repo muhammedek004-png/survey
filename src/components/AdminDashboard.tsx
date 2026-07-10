@@ -19,8 +19,9 @@ import {
 import { 
   getResponses, 
   deleteResponse, 
-  type SurveyResponse, 
-  seedDemoDataIfEmpty 
+  type SurveyResponse,
+  seedDemoDataIfEmpty,
+  clearAllResponses
 } from '../db/indexedDB';
 import * as XLSX from 'xlsx';
 import { 
@@ -190,6 +191,18 @@ export default function AdminDashboard({ onNavigateToForm }: AdminDashboardProps
       await saveResponse(res);
     }
     await fetchResponses();
+  };
+
+  const handleClearAll = async () => {
+    setLoading(true);
+    try {
+      await clearAllResponses();
+      await fetchResponses();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleDelete = async (id: string, e: React.MouseEvent) => {
@@ -617,6 +630,13 @@ export default function AdminDashboard({ onNavigateToForm }: AdminDashboardProps
             className="flex-1 sm:flex-none bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <RefreshCw size={13} /> Add 10 Seed Records
+          </button>
+          <button
+            type="button"
+            onClick={handleClearAll}
+            className="flex-1 sm:flex-none bg-red-100 dark:bg-red-800 hover:bg-red-200 dark:hover:bg-red-750 text-red-700 dark:text-red-200 text-xs font-semibold py-2.5 px-4 rounded-xl border border-red-200 dark:border-red-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer ml-2"
+          >
+            <Trash2 size={13} /> Clear All Data
           </button>
         </div>
       </div>
